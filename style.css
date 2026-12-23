@@ -383,6 +383,19 @@ img { max-width: 100%; height: auto; }
 /* ========================== AGENDAMENTO ========================== */
 .agendar { display: grid; gap: 30px; align-items: start; }
 
+/* No celular o formulário vem PRIMEIRO. Os quatro passos explicam bem, mas
+   empurravam o formulário pra fora da tela de quem chega pelo botão
+   "agendar" — a pessoa caía na explicação em vez de cair no campo. Eles
+   ficam logo abaixo, mais compactos, pra quem quiser entender a regra. */
+@media (max-width: 959px) {
+  .agendar .form-agendar { order: 1; }
+  .agendar .passos { order: 2; }
+  .passos li { padding: 13px 14px 13px 54px; }
+  .passos li::before { font-size: 21px; top: 12px; left: 15px; }
+  .passos strong { font-size: 18px; }
+  .passos span { font-size: 14px; }
+}
+
 .passos { counter-reset: passo-ag; display: grid; gap: 14px; align-content: start; }
 .passos li {
   counter-increment: passo-ag;
