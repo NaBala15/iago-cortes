@@ -710,6 +710,20 @@ img { max-width: 100%; height: auto; }
 }
 .whatsapp-flutuante svg { width: 24px; height: 24px; fill: currentColor; }
 .whatsapp-flutuante:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--cor-preto); }
+
+/* Escondido enquanto a tela já mostra um botão que leva ao mesmo lugar.
+   Sai de cena pra baixo, sem sumir de repente. */
+.whatsapp-flutuante {
+  transition: var(--transicao), opacity .25s ease, transform .25s ease;
+}
+.whatsapp-flutuante.esta-guardado {
+  opacity: 0; transform: translateY(18px);
+  pointer-events: none; visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flutuante { transition: none; }
+  .whatsapp-flutuante.esta-guardado { transform: none; }
+}
 @media (max-width: 480px) {
   .whatsapp-flutuante__texto { display: none; }
   .whatsapp-flutuante { padding: 14px; }

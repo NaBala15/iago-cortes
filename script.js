@@ -388,6 +388,37 @@
     atualizarSetas();
   }
 
+  /* ================================================================
+     6) O BALÃO DO WHATSAPP SE RECOLHE
+
+     Quando a tela já mostra um botão que leva ao WhatsApp ou ao
+     formulário de agendamento, o balão vira repetição e atrapalha a
+     leitura — some. Fora dessas alturas da página ele volta.
+
+     Os blocos que contam estão marcados com .js-tem-cta no HTML.
+     ================================================================ */
+  var balao = document.querySelector('.whatsapp-flutuante');
+  var blocosComCta = document.querySelectorAll('.js-tem-cta');
+
+  if (balao && blocosComCta.length && 'IntersectionObserver' in window) {
+    /* o estado de cada bloco, em vez de uma contagem: contar acumula erro
+       se o navegador reenviar a mesma entrada */
+    var visiveis = [];
+
+    var vigia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        var i = visiveis.indexOf(entrada.target);
+        if (entrada.isIntersecting && i === -1) { visiveis.push(entrada.target); }
+        if (!entrada.isIntersecting && i !== -1) { visiveis.splice(i, 1); }
+      });
+      balao.classList.toggle('esta-guardado', visiveis.length > 0);
+    }, { threshold: 0 });
+
+    Array.prototype.forEach.call(blocosComCta, function (bloco) {
+      vigia.observe(bloco);
+    });
+  }
+
   /* ---------- 4) APARIÇÃO AO ROLAR ---------- */
   var alvosAnimados = document.querySelectorAll('.secao, .hero__texto, .hero__midia');
 

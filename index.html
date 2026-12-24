@@ -144,7 +144,7 @@
   <main id="inicio">
 
     <!-- ============================== HERO ============================== -->
-    <section class="hero">
+    <section class="hero js-tem-cta">
       <div class="hero__grade">
         <div class="hero__texto">
           <span class="tag tag--ouro">Itapevi &middot; São Paulo</span>
@@ -275,7 +275,7 @@
     </section>
 
     <!-- ========================== AGENDAMENTO ========================== -->
-    <section class="secao" id="agendar">
+    <section class="secao js-tem-cta" id="agendar">
       <div class="container">
         <header class="titulo-secao">
           <span class="tag tag--ouro">02 / Agendar</span>
@@ -494,7 +494,7 @@
             </ul>
 
             <!-- EDITAR: número do WhatsApp -->
-            <a class="botao botao--ouro botao--grande"
+            <a class="botao botao--ouro botao--grande js-tem-cta"
               href="https://wa.me/5511985940622?text=Ol%C3%A1%20Iago%21%20Quero%20falar%20sobre%20o%20trabalho%20volunt%C3%A1rio."
               target="_blank" rel="noopener">
               Falar sobre o projeto social
@@ -646,7 +646,7 @@
 
         <div class="certificados__chamada">
           <p>Quer saber qual técnica cabe no seu cabelo? Me chama que eu te falo.</p>
-          <a class="botao botao--whats" href="https://wa.me/5511985940622?text=Ol%C3%A1%20Iago%21%20Vi%20seus%20cursos%20no%20site%20e%20queria%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20cabelo." target="_blank" rel="noopener">Tirar dúvida no zap</a>
+          <a class="botao botao--whats js-tem-cta" href="https://wa.me/5511985940622?text=Ol%C3%A1%20Iago%21%20Vi%20seus%20cursos%20no%20site%20e%20queria%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20meu%20cabelo." target="_blank" rel="noopener">Tirar dúvida no zap</a>
         </div>
       </div>
     </section>
@@ -736,7 +736,7 @@
             <h3>Contato</h3>
             <ul>
               <!-- EDITAR: WhatsApp real -->
-              <li><a href="https://wa.me/5511985940622" target="_blank" rel="noopener">(11) 98594-0622 &middot;
+              <li><a class="js-tem-cta" href="https://wa.me/5511985940622" target="_blank" rel="noopener">(11) 98594-0622 &middot;
                   WhatsApp</a></li>
               <li><a href="https://www.instagram.com/iago_zo_vitorioso/" target="_blank" rel="noopener">@iago_zo_vitorioso
                   &middot; Instagram</a></li>
@@ -773,7 +773,7 @@
         <h3>Contato</h3>
         <!-- EDITAR: WhatsApp e e-mail reais -->
         <ul>
-          <li><a href="https://wa.me/5511985940622" target="_blank" rel="noopener">(11) 98594-0622</a></li>
+          <li><a class="js-tem-cta" href="https://wa.me/5511985940622" target="_blank" rel="noopener">(11) 98594-0622</a></li>
           <li><a href="#agendar">Agendar horário</a></li>
           <li><a href="#social">Projeto social</a></li>
           <li><a href="#certificados">Cursos e certificados</a></li>
@@ -824,6 +824,8 @@
 
   <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
   <!-- EDITAR: número do WhatsApp no formato https://wa.me/55DDDNUMERO -->
+  <!-- O balão só aparece onde a tela NÃO tem outro botão de WhatsApp ou de
+       agendar (ver script.js). Sem JavaScript ele fica sempre visível. -->
   <a class="whatsapp-flutuante"
     href="https://wa.me/5511985940622?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Iago%20Cortes." target="_blank"
     rel="noopener" aria-label="Falar com o Iago no WhatsApp">
